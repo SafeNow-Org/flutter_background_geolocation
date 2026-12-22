@@ -1,3 +1,21 @@
+## SafeNow patch (PRD-50862)
+
+This branch is [flutter_background_geolocation 5.8.1](https://pub.dev/packages/flutter_background_geolocation/versions/5.8.1)
+(upstream commit `e8ef71f2`, identical to the published archive) plus one Android fix.
+
+**Why.** All Flutter engines share one `BackgroundGeolocationModule`. When the app is swiped away and reopened, Android can
+destroy the old Activity after the new one has attached with a new engine. The plugin then called `setActivity(null)`,
+which cancelled the event streams of every engine, the new one's included. Dart is not told, so the app got no more
+location events until it was restarted.
+
+**What.** The plugin remembers the Activity it is attached to, and its detach only counts while the module still holds
+that Activity (`detachActivity`). Each changed file has a notice at its top: `FLTBackgroundGeolocationPlugin.java`,
+`BackgroundGeolocationModule.java`, and `android/build.gradle`, which gained JVM unit tests for the added
+`LateActivityDetachTest.java`. Run it from an app that uses this branch, in its `android/` directory:
+`./gradlew :flutter_background_geolocation:testDebugUnitTest`.
+
+---
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/transistorsoft/assets/master/images/logos/transistor/transistor-logo-panel-dart.svg" alt="Background Geolocation for Flutter" width="635">
 </p>

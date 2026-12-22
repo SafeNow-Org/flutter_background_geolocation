@@ -1,3 +1,5 @@
+// Modified by SafeNow (PRD-50862), not the original Transistorsoft file: JVM unit tests were added (testOptions, junit).
+// See "SafeNow patch" in the package README.
 group 'com.transistorsoft.flutter.backgroundgeolocation'
 version '1.0-SNAPSHOT'
 
@@ -92,6 +94,9 @@ android {
     lintOptions {
         disable 'InvalidPackage'
     }
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
 }
 
 repositories {
@@ -101,6 +106,8 @@ repositories {
 }
 
 dependencies {
+    testImplementation 'junit:junit:4.13.2'
+
     def playServicesLocationVersion = safeExtGet('playServicesLocationVersion', DEFAULT_PLAY_SERVICES_LOCATION_VERSION)
     def tslocationmanagerVersion = ensureTSLocationManagerVersion(safeExtGet('tslocationmanagerVersion', DEFAULT_TSLOCATIONMANAGER_VERSION), DEFAULT_TSLOCATIONMANAGER_VERSION)
 

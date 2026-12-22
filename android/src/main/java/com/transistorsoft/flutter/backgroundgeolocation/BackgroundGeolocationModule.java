@@ -1,3 +1,5 @@
+// Modified by SafeNow (PRD-50862), not the original Transistorsoft file: detachActivity() was added.
+// See "SafeNow patch" in the package README.
 package com.transistorsoft.flutter.backgroundgeolocation;
 
 import android.app.Activity;
@@ -176,6 +178,16 @@ public class BackgroundGeolocationModule  implements MethodChannel.MethodCallHan
             cancelStreamHandlersForAllMessengers();            
         }
         mActivity = activity;
+    }
+
+    /**
+     * An engine detached from its Activity.  Android can destroy an old Activity after its replacement has attached with
+     * a new engine; {@link #setActivity} with null would then cancel the new engine's event streams, and Dart is not told.
+     * The old engine's own streams are cancelled in {@link #onDetachedFromEngine}.
+     */
+    void detachActivity(@Nullable final Activity activity) {
+        if (mActivity != activity) return;
+        setActivity(null);
     }
 
     /**
